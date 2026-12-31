@@ -1,0 +1,22 @@
+﻿{
+  "manifest_version": 3,
+  "name": "Shazam to Playlist",
+  "version": "2.3",
+  "description": "Identifie la musique de l'onglet actif via Shazam Core (RapidAPI), construit ta liste et ouvre TuneMyMusic jusqu'au choix de la destination.",
+  "permissions": ["storage", "tabs", "tabCapture", "activeTab"],
+  "host_permissions": [
+    "https://shazam-core.p.rapidapi.com/*",
+    "https://www.tunemymusic.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Shazam to Playlist"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.tunemymusic.com/fr/transfer*"],
+      "js": ["tunemymusic.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { width: 340px; font-family: Arial, sans-serif; padding: 12px; margin: 0; background: #141414; color: #f1f1f1; }
+    h3 { margin: 0 0 8px 0; font-size: 15px; }
+    label { display: block; font-size: 11px; color: #aaa; margin-bottom: 4px; }
+    input[type="password"] { width: 100%; box-sizing: border-box; background: #222; color: #fff; border: 1px solid #444; border-radius: 6px; padding: 6px 8px; font-size: 12px; margin-bottom: 6px; }
+    .help-toggle { background: none; border: none; color: #63b3ed; font-size: 11.5px; padding: 0; margin: 0 0 8px 0; cursor: pointer; text-decoration: underline; text-align: left; width: auto; font-weight: normal; }
+    #helpBox { display: none; background: #1e1e1e; border: 1px solid #333; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; font-size: 11.5px; line-height: 1.45; color: #ddd; }
+    #helpBox ol { margin: 4px 0 0 16px; padding: 0; }
+    #helpBox li { margin-bottom: 4px; }
+    #helpBox a { color: #63b3ed; text-decoration: none; font-weight: bold; }
+    #helpBox a:hover { text-decoration: underline; }
+    textarea { width: 100%; height: 135px; box-sizing: border-box; background: #222; color: #fff; border: 1px solid #444; border-radius: 6px; padding: 8px; font-size: 12px; resize: vertical; }
+    button.main-btn { width: 100%; margin-top: 7px; padding: 9px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12.5px; }
+    #btnIdentify { background: #3182ce; color: #fff; }
+    #btnIdentify:disabled { background: #4a5568; cursor: wait; }
+    #btnTransfer { background: #e53e3e; color: #fff; margin-top: 10px; }
+    #btnClear { background: #333; color: #ccc; font-weight: normal; font-size: 11.5px; padding: 6px; }
+    #status { margin-top: 8px; font-size: 12px; color: #9ae6b4; min-height: 16px; }
+  </style>
+</head>
+<body>
+  <h3>Shazam to Playlist</h3>
+  <label for="apiKey">Clé RapidAPI (stockée en local)</label>
+  <input type="password" id="apiKey" placeholder="Colle ta X-RapidAPI-Key ici">
+  <button type="button" class="help-toggle" id="btnHelp">Comment obtenir ma clé gratuite ?</button>
+  <div id="helpBox">
+    <ol>
+      <li>Ouvre <a href="https://rapidapi.com/tipsters/api/shazam-core/pricing" target="_blank">la page Pricing Shazam Core</a> et connecte-toi (compte gratuit).</li>
+      <li>Clique sur <b>Subscribe</b> sur le plan <b>Basic (0,00 $)</b> (aucune carte requise, 100 titres/mois).</li>
+      <li>Ouvre <a href="https://rapidapi.com/tipsters/api/shazam-core/playground/Track%20Recognize" target="_blank">la page Track Recognize</a>.</li>
+      <li>En bas, dans <b>Code snippet</b>, clique simplement sur l'icône <b>Copier</b> à droite et colle tout le bloc dans le champ ci-dessus (l'extension extrait la clé toute seule).</li>
+    </ol>
+  </div>
+  <button type="button" class="main-btn" id="btnIdentify">Écouter & identifier l'onglet (4s)</button>
+  <label for="tracks" style="margin-top:10px;">Ma liste (<span id="count">0</span> titres)</label>
+  <textarea id="tracks" placeholder="Un titre par ligne :&#10;Artiste - Titre"></textarea>
+  <button type="button" class="main-btn" id="btnTransfer">Lancer TuneMyMusic</button>
+  <button type="button" class="main-btn" id="btnClear">Vider la liste</button>
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
+
+
